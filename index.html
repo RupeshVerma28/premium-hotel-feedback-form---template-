@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Guest Feedback Form</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@tailwindcss/postcss@3.4.0/base.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-gold: #d4af37;
+        --primary-dark: #1a1a1a;
+        --primary-light: #f8f5f0;
+        --accent-gold-dark: #b8941f;
+        --text-dark: #2d2d2d;
+        --text-light: #666;
+        --border-color: #e5e5e5;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--primary-light) 0%,
+          #fffaf5 100%
+        );
+        color: var(--text-dark);
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 500;
+        color: var(--primary-dark);
+        margin: 0 0 1rem 0;
+        letter-spacing: -0.02em;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        max-width: 500px;
+        margin: 0 auto;
+        font-weight: 300;
+      }
+
+      .form-wrapper {
+        background: white;
+        border-radius: 20px;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+
+      .form-section {
+        padding: 2.5rem;
+      }
+
+      .fieldset {
+        border: none;
+        margin: 0 0 2.5rem 0;
+        padding: 0;
+        position: relative;
+      }
+
+      .fieldset::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--primary-gold),
+          transparent
+        );
+      }
+
+      .legend {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: var(--primary-dark);
+        margin: 0 0 2rem 0;
+        padding: 0 0 0.5rem 0;
+        border-bottom: 2px solid var(--primary-gold);
+        position: relative;
+        display: inline-block;
+      }
+
+      .form-group {
+        margin-bottom: 1.75rem;
+      }
+
+      .form-label {
+        display: block;
+        font-weight: 500;
+        color: var(--text-dark);
+        margin-bottom: 0.75rem;
+        font-size: 0.95rem;
+        letter-spacing: 0.025em;
+        text-transform: uppercase;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 1rem;
+        font-family: inherit;
+        background: rgba(255, 255, 255, 0.8);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(10px);
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--primary-gold);
+        box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+        background: white;
+        transform: translateY(-1px);
+      }
+
+      .radio-group,
+      .checkbox-group {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .radio-item,
+      .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        padding: 0.75rem;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+      }
+
+      .radio-item:hover,
+      .checkbox-item:hover {
+        background: rgba(212, 175, 55, 0.05);
+      }
+
+      .radio-input,
+      .checkbox-input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--primary-gold);
+        cursor: pointer;
+        margin: 0;
+      }
+
+      .radio-item label,
+      .checkbox-item label {
+        margin: 0;
+        cursor: pointer;
+        font-weight: 400;
+        color: var(--text-dark);
+      }
+
+      .ratings-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .form-textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .submit-btn {
+        background: linear-gradient(
+          135deg,
+          var(--primary-gold),
+          var(--accent-gold-dark)
+        );
+        color: var(--primary-dark);
+        border: none;
+        padding: 1.25rem 3rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: var(--shadow-md);
+        letter-spacing: 0.025em;
+        text-transform: uppercase;
+        font-family: "Inter", sans-serif;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .submit-btn:active {
+        transform: translateY(0);
+      }
+
+      .submit-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .submit-btn:hover::before {
+        left: 100%;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 1.5rem 1rem;
+        }
+
+        .form-section {
+          padding: 2rem 1.5rem;
+        }
+
+        .ratings-group {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .header h1 {
+          font-size: 2.25rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .form-section {
+          padding: 1.5rem 1rem;
+        }
+
+        .fieldset {
+          margin-bottom: 2rem;
+        }
+      }
+
+      /* Accessibility improvements */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* High contrast mode */
+      @media (prefers-contrast: high) {
+        .form-input,
+        .form-select,
+        .form-textarea {
+          border-width: 3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Guest Experience</h1>
+        <p>
+          Thank you for choosing our hotel. Your feedback helps us create
+          exceptional stays.
+        </p>
+      </header>
+
+      <div class="form-wrapper">
+        <form
+          method="POST"
+          action="https://hotel-feedback.freecodecamp.org"
+          novalidate
+        >
+          <section class="form-section">
+            <fieldset class="fieldset">
+              <legend class="legend">Personal Information</legend>
+              <div class="form-group">
+                <label class="form-label" for="full-name"
+                  >Full Name
+                  <span style="color: var(--primary-gold)">*</span></label
+                >
+                <input
+                  class="form-input"
+                  type="text"
+                  id="full-name"
+                  name="name"
+                  placeholder="e.g., John Doe"
+                  required
+                  aria-required="true"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email"
+                  >Email Address
+                  <span style="color: var(--primary-gold)">*</span></label
+                >
+                <input
+                  class="form-input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="e.g., john.doe@example.com"
+                  required
+                  aria-required="true"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="age">Age (Optional)</label>
+                <input
+                  class="form-input"
+                  type="number"
+                  id="age"
+                  name="age"
+                  min="10"
+                  max="100"
+                  placeholder="e.g., 30"
+                />
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend class="legend">First Stay?</legend>
+              <div class="radio-group">
+                <div class="radio-item">
+                  <input
+                    class="radio-input"
+                    type="radio"
+                    id="yes-option"
+                    name="hotel-stay"
+                    value="yes"
+                  />
+                  <label for="yes-option">Yes, my first visit</label>
+                </div>
+                <div class="radio-item">
+                  <input
+                    class="radio-input"
+                    type="radio"
+                    id="no-option"
+                    name="hotel-stay"
+                    value="no"
+                  />
+                  <label for="no-option">No, returning guest</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend class="legend">Selection Reasons</legend>
+              <div class="checkbox-group">
+                <div class="checkbox-item">
+                  <input
+                    class="checkbox-input"
+                    type="checkbox"
+                    id="ads"
+                    name="choice"
+                    value="ads"
+                  />
+                  <label for="ads">Social Media Ads</label>
+                </div>
+                <div class="checkbox-item">
+                  <input
+                    class="checkbox-input"
+                    type="checkbox"
+                    id="recommendation"
+                    name="choice"
+                    value="recommendation"
+                  />
+                  <label for="recommendation">Personal Recommendation</label>
+                </div>
+                <div class="checkbox-item">
+                  <input
+                    class="checkbox-input"
+                    type="checkbox"
+                    id="location"
+                    name="choice"
+                    value="location"
+                  />
+                  <label for="location">Prime Location</label>
+                </div>
+                <div class="checkbox-item">
+                  <input
+                    class="checkbox-input"
+                    type="checkbox"
+                    id="reputation"
+                    name="choice"
+                    value="reputation"
+                    checked
+                  />
+                  <label for="reputation">Hotel Reputation</label>
+                </div>
+                <div class="checkbox-item">
+                  <input
+                    class="checkbox-input"
+                    type="checkbox"
+                    id="price"
+                    name="choice"
+                    value="price"
+                  />
+                  <label for="price">Competitive Pricing</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend class="legend">Experience Ratings</legend>
+              <div class="ratings-group">
+                <div class="form-group">
+                  <label class="form-label" for="service"
+                    >Service Quality</label
+                  >
+                  <select
+                    class="form-select"
+                    id="service"
+                    name="service"
+                    aria-label="Service quality rating"
+                  >
+                    <option value="">Select rating...</option>
+                    <option value="poor">Poor</option>
+                    <option value="satisfactory">Satisfactory</option>
+                    <option value="good">Good</option>
+                    <option value="very-good">Very Good</option>
+                    <option value="excellent" selected>Excellent</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="food">Dining Experience</label>
+                  <select
+                    class="form-select"
+                    id="food"
+                    name="food"
+                    aria-label="Food quality rating"
+                  >
+                    <option value="">Select rating...</option>
+                    <option value="poor">Poor</option>
+                    <option value="satisfactory">Satisfactory</option>
+                    <option value="good">Good</option>
+                    <option value="very-good">Very Good</option>
+                    <option value="excellent" selected>Excellent</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="comments"
+                  >Additional Comments</label
+                >
+                <textarea
+                  class="form-textarea"
+                  id="comments"
+                  name="comments"
+                  placeholder="Share your thoughts about your stay, room, staff, or anything else..."
+                  aria-describedby="comments-help"
+                ></textarea>
+                <small id="comments-help" style="color: var(--text-light)"
+                  >Optional - maximum 500 characters</small
+                >
+              </div>
+            </fieldset>
+          </section>
+
+          <div style="padding: 0 2.5rem 2.5rem">
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
